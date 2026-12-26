@@ -20,3 +20,7 @@ A consolidated repository containing all FSWD / FSWBD labs and assignments organ
 - [FSWD_ASSIGNMENT2](./FSWD_ASSIGNMENT2)
 - [FSWBD_assignment3](./FSWBD_assignment3)
 - [FSWBD_assignment-4](./FSWBD_assignment-4)
+
+## Projects
+
+- [servestack](./servestack)
