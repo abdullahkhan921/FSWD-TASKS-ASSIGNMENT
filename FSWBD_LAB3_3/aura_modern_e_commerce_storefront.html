@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Pure CSS & Bootstrap 5 E-Commerce Store</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 CSS ONLY (Zero JS) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons CSS ONLY -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary-bg: #f8fafc;
+            --dark-slate: #0f172a;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            --card-shadow-hover: 0 20px 30px -10px rgba(79, 70, 229, 0.16);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1e293b;
+            overflow-x: hidden;
+            /* CSS Counter tracks active items in cart */
+            counter-reset: cart-counter;
+        }
+
+        h1, h2, h3, h4, h5, .navbar-brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Increment CSS counter for every checked product in cart */
+        #cart-p1:checked ~ .app-wrapper { counter-increment: cart-counter; }
+        #cart-p2:checked ~ .app-wrapper { counter-increment: cart-counter; }
+        #cart-p3:checked ~ .app-wrapper { counter-increment: cart-counter; }
+        #cart-p4:checked ~ .app-wrapper { counter-increment: cart-counter; }
+        #cart-p5:checked ~ .app-wrapper { counter-increment: cart-counter; }
+        #cart-p6:checked ~ .app-wrapper { counter-increment: cart-counter; }
+        #cart-p7:checked ~ .app-wrapper { counter-increment: cart-counter; }
+        #cart-p8:checked ~ .app-wrapper { counter-increment: cart-counter; }
+
+        .cart-badge-count::after {
+            content: counter(cart-counter);
+        }
+
+        /* Custom Primary Button */
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #fff;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: var(--primary-hover);
+            border-color: var(--primary-hover);
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        /* =====================================================================
+           1. PURE CSS STICKY NAVBAR & MOBILE HAMBURGER TOGGLE
+        ===================================================================== */
+        .navbar-glass {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+            z-index: 1030;
+        }
+
+        #nav-toggle-check:checked ~ .app-wrapper #mainNavbar {
+            display: block !important;
+        }
+
+        .search-input-group .form-control {
+            border-radius: 50px 0 0 50px;
+            background-color: #f1f5f9;
+            border: 1px solid transparent;
+            padding-left: 1.1rem;
+        }
+
+        .search-input-group .form-control:focus {
+            background-color: #fff;
+            border-color: var(--primary-color);
+            box-shadow: none;
+        }
+
+        .search-input-group .btn {
+            border-radius: 0 50px 50px 0;
+            background-color: #f1f5f9;
+            border: 1px solid transparent;
+            color: #64748b;
+        }
+
+        /* =====================================================================
+           2 & 3. PURE CSS :TARGET MODALS (LOGIN, SIGNUP, ORDER CONFIRMED)
+        ===================================================================== */
+        .css-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(5px);
+            z-index: 1060;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .css-modal-overlay:target {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .css-modal-overlay .modal-dialog {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            transform: translateY(16px);
+            transition: transform 0.25s ease;
+        }
+
+        .css-modal-overlay:target .modal-dialog {
+            transform: translateY(0);
+        }
+
+        .css-modal-backdrop-close {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            cursor: default;
+        }
+
+        /* Logged-in Welcome Banner triggered via #logged-in */
+        .logged-in-banner {
+            display: none;
+            background: linear-gradient(90deg, #4f46e5, #6366f1);
+            color: #fff;
+        }
+
+        #logged-in:target {
+            display: block;
+        }
+
+        /* =====================================================================
+           4. HERO SECTION
+        ===================================================================== */
+        .hero-section {
+            background: radial-gradient(circle at top right, #eef2ff 0%, #f8fafc 45%, #ffffff 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 4.5rem 0 5rem;
+        }
+
+        .hero-blob {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.14), rgba(236, 72, 153, 0.08));
+            border-radius: 50%;
+            filter: blur(60px);
+            top: -100px;
+            right: -80px;
+            z-index: 0;
+        }
+
+        .hero-featured-card {
+            background: #ffffff;
+            border-radius: 24px;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.12);
+            transition: transform 0.35s ease;
+        }
+
+        .hero-featured-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* =====================================================================
+           5. PURE CSS CATEGORY FILTERING (:CHECKED RADIO TABS)
+        ===================================================================== */
+        .category-pill-label {
+            cursor: pointer;
+            border-radius: 50px;
+            padding: 0.55rem 1.35rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid #e2e8f0;
+            background-color: #fff;
+            color: #475569;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .category-pill-label:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        #cat-all:checked ~ .app-wrapper label[for="cat-all"],
+        #cat-electronics:checked ~ .app-wrapper label[for="cat-electronics"],
+        #cat-fashion:checked ~ .app-wrapper label[for="cat-fashion"],
+        #cat-home:checked ~ .app-wrapper label[for="cat-home"] {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        }
+
+        /* Filtering Logic: Hide non-matching categories */
+        #cat-electronics:checked ~ .app-wrapper .product-item:not([data-category="electronics"]),
+        #cat-fashion:checked ~ .app-wrapper .product-item:not([data-category="fashion"]),
+        #cat-home:checked ~ .app-wrapper .product-item:not([data-category="home"]) {
+            display: none !important;
+        }
+
+        /* Product Cards & SVG Visual Stage */
+        .product-card {
+            border: 1px solid #f1f5f9;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: rgba(79, 70, 229, 0.25);
+        }
+
+        .product-visual-stage {
+            position: relative;
+            height: 210px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-visual-stage svg {
+            transform: scale(1.08);
+        }
+
+        .product-visual-stage svg {
+            transition: transform 0.4s ease;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 2;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+        }
+
+        /* =====================================================================
+           6. ADD TO CART STATE TOGGLES & PURE CSS TOAST NOTIFICATION
+        ===================================================================== */
+        .add-cart-label {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .add-cart-label .state-added {
+            display: none;
+        }
+
+        /* Swap button text & style when product is checked */
+        #cart-p1:checked ~ .app-wrapper label[for="cart-p1"],
+        #cart-p2:checked ~ .app-wrapper label[for="cart-p2"],
+        #cart-p3:checked ~ .app-wrapper label[for="cart-p3"],
+        #cart-p4:checked ~ .app-wrapper label[for="cart-p4"],
+        #cart-p5:checked ~ .app-wrapper label[for="cart-p5"],
+        #cart-p6:checked ~ .app-wrapper label[for="cart-p6"],
+        #cart-p7:checked ~ .app-wrapper label[for="cart-p7"],
+        #cart-p8:checked ~ .app-wrapper label[for="cart-p8"] {
+            background-color: #10b981;
+            border-color: #10b981;
+            color: #fff;
+        }
+
+        #cart-p1:checked ~ .app-wrapper label[for="cart-p1"] .state-default,
+        #cart-p2:checked ~ .app-wrapper label[for="cart-p2"] .state-default,
+        #cart-p3:checked ~ .app-wrapper label[for="cart-p3"] .state-default,
+        #cart-p4:checked ~ .app-wrapper label[for="cart-p4"] .state-default,
+        #cart-p5:checked ~ .app-wrapper label[for="cart-p5"] .state-default,
+        #cart-p6:checked ~ .app-wrapper label[for="cart-p6"] .state-default,
+        #cart-p7:checked ~ .app-wrapper label[for="cart-p7"] .state-default,
+        #cart-p8:checked ~ .app-wrapper label[for="cart-p8"] .state-default {
+            display: none;
+        }
+
+        #cart-p1:checked ~ .app-wrapper label[for="cart-p1"] .state-added,
+        #cart-p2:checked ~ .app-wrapper label[for="cart-p2"] .state-added,
+        #cart-p3:checked ~ .app-wrapper label[for="cart-p3"] .state-added,
+        #cart-p4:checked ~ .app-wrapper label[for="cart-p4"] .state-added,
+        #cart-p5:checked ~ .app-wrapper label[for="cart-p5"] .state-added,
+        #cart-p6:checked ~ .app-wrapper label[for="cart-p6"] .state-added,
+        #cart-p7:checked ~ .app-wrapper label[for="cart-p7"] .state-added,
+        #cart-p8:checked ~ .app-wrapper label[for="cart-p8"] .state-added {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        /* Pure CSS Floating Toast Notification (appears whenever >= 1 item is in cart) */
+        .css-cart-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1045;
+            background: #0f172a;
+            color: #fff;
+            border-radius: 14px;
+            padding: 0.85rem 1.25rem;
+            box-shadow: 0 20px 35px rgba(15, 23, 42, 0.25);
+            display: none;
+            align-items: center;
+            gap: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        #cart-p1:checked ~ .app-wrapper .css-cart-toast,
+        #cart-p2:checked ~ .app-wrapper .css-cart-toast,
+        #cart-p3:checked ~ .app-wrapper .css-cart-toast,
+        #cart-p4:checked ~ .app-wrapper .css-cart-toast,
+        #cart-p5:checked ~ .app-wrapper .css-cart-toast,
+        #cart-p6:checked ~ .app-wrapper .css-cart-toast,
+        #cart-p7:checked ~ .app-wrapper .css-cart-toast,
+        #cart-p8:checked ~ .app-wrapper .css-cart-toast {
+            display: flex;
+        }
+
+        /* =====================================================================
+           7 & 8. PURE CSS OFFCANVAS CART DRAWER (:TARGET) & EDIT CART CONTROLS
+        ===================================================================== */
+        .css-offcanvas-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(3px);
+            z-index: 1055;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .css-offcanvas-overlay:target {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .css-offcanvas-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 440px;
+            max-width: 100vw;
+            background: #ffffff;
+            box-shadow: -15px 0 40px rgba(15, 23, 42, 0.15);
+            transform: translateX(100%);
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            z-index: 1056;
+        }
+
+        .css-offcanvas-overlay:target .css-offcanvas-panel {
+            transform: translateX(0);
+        }
+
+        /* Hide cart rows by default; show when product checkbox is checked */
+        .cart-drawer-item,
+        .checkout-summary-item {
+            display: none !important;
+        }
+
+        #cart-p1:checked ~ .app-wrapper .cart-item-p1,
+        #cart-p2:checked ~ .app-wrapper .cart-item-p2,
+        #cart-p3:checked ~ .app-wrapper .cart-item-p3,
+        #cart-p4:checked ~ .app-wrapper .cart-item-p4,
+        #cart-p5:checked ~ .app-wrapper .cart-item-p5,
+        #cart-p6:checked ~ .app-wrapper .cart-item-p6,
+        #cart-p7:checked ~ .app-wrapper .cart-item-p7,
+        #cart-p8:checked ~ .app-wrapper .cart-item-p8 {
+            display: flex !important;
+        }
+
+        /* Toggle Empty Cart State vs Active Cart Footer */
+        .cart-footer-active {
+            display: none;
+        }
+
+        #cart-p1:checked ~ .app-wrapper .cart-empty-state,
+        #cart-p2:checked ~ .app-wrapper .cart-empty-state,
+        #cart-p3:checked ~ .app-wrapper .cart-empty-state,
+        #cart-p4:checked ~ .app-wrapper .cart-empty-state,
+        #cart-p5:checked ~ .app-wrapper .cart-empty-state,
+        #cart-p6:checked ~ .app-wrapper .cart-empty-state,
+        #cart-p7:checked ~ .app-wrapper .cart-empty-state,
+        #cart-p8:checked ~ .app-wrapper .cart-empty-state {
+            display: none !important;
+        }
+
+        #cart-p1:checked ~ .app-wrapper .cart-footer-active,
+        #cart-p2:checked ~ .app-wrapper .cart-footer-active,
+        #cart-p3:checked ~ .app-wrapper .cart-footer-active,
+        #cart-p4:checked ~ .app-wrapper .cart-footer-active,
+        #cart-p5:checked ~ .app-wrapper .cart-footer-active,
+        #cart-p6:checked ~ .app-wrapper .cart-footer-active,
+        #cart-p7:checked ~ .app-wrapper .cart-footer-active,
+        #cart-p8:checked ~ .app-wrapper .cart-footer-active {
+            display: block !important;
+        }
+
+        /* Pure CSS Quantity Selector Pills (1x, 2x, 3x) inside Cart Drawer */
+        .qty-radio-group label {
+            cursor: pointer;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: #334155;
+            transition: all 0.15s ease;
+        }
+
+        .qty-radio-group label:first-of-type {
+            border-radius: 6px 0 0 6px;
+        }
+
+        .qty-radio-group label:last-of-type {
+            border-radius: 0 6px 6px 0;
+        }
+
+        .qty-radio-group input:checked + label {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #fff;
+        }
+
+        /* Dynamic Line-Item Price Display based on selected quantity radio */
+        .line-price-2, .line-price-3 { display: none; }
+        .qty-opt-2:checked ~ .line-price-box .line-price-1 { display: none; }
+        .qty-opt-2:checked ~ .line-price-box .line-price-2 { display: inline; }
+        .qty-opt-3:checked ~ .line-price-box .line-price-1 { display: none; }
+        .qty-opt-3:checked ~ .line-price-box .line-price-3 { display: inline; }
+
+        /* =====================================================================
+           9. PURE CSS DIRECTION:RTL INTERACTIVE STAR RATING SELECTOR
+        ===================================================================== */
+        .star-rating-rtl {
+            display: inline-flex;
+            flex-direction: row-reverse;
+            gap: 0.35rem;
+        }
+
+        .star-rating-rtl input {
+            display: none;
+        }
+
+        .star-rating-rtl label {
+            cursor: pointer;
+            font-size: 1.55rem;
+            color: #cbd5e1;
+            transition: color 0.15s ease, transform 0.15s ease;
+        }
+
+        .star-rating-rtl label:hover,
+        .star-rating-rtl label:hover ~ label,
+        .star-rating-rtl input:checked ~ label {
+            color: #f59e0b;
+            transform: scale(1.08);
+        }
+
+        /* Pure CSS Review Submission Confirmation Banner */
+        #review-submitted:target {
+            display: block !important;
+        }
+
+        /* =====================================================================
+           10. CHECKOUT PAYMENT METHOD TABS (PURE CSS :CHECKED)
+        ===================================================================== */
+        .payment-tab-label {
+            cursor: pointer;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: #fff;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .payment-tab-label:hover {
+            border-color: #94a3b8;
+        }
+
+        #pay-card:checked ~ .app-wrapper label[for="pay-card"],
+        #pay-wallet:checked ~ .app-wrapper label[for="pay-wallet"],
+        #pay-cod:checked ~ .app-wrapper label[for="pay-cod"] {
+            border-color: var(--primary-color);
+            background-color: #eef2ff;
+            color: var(--primary-color);
+        }
+
+        .payment-pane {
+            display: none;
+        }
+
+        #pay-card:checked ~ .app-wrapper .payment-pane-card,
+        #pay-wallet:checked ~ .app-wrapper .payment-pane-wallet,
+        #pay-cod:checked ~ .app-wrapper .payment-pane-cod {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================================
+         GLOBAL HIDDEN CSS STATE INPUTS (CONTROLS NAVBAR, CATEGORIES, CART & PAYMENT)
+    ========================================================================== -->
+    <!-- Mobile Navbar Toggle -->
+    <input type="checkbox" id="nav-toggle-check" class="d-none">
+
+    <!-- Category Filter Radio Inputs -->
+    <input type="radio" name="product-category" id="cat-all" class="d-none" checked>
+    <input type="radio" name="product-category" id="cat-electronics" class="d-none">
+    <input type="radio" name="product-category" id="cat-fashion" class="d-none">
+    <input type="radio" name="product-category" id="cat-home" class="d-none">
+
+    <!-- Stateful Cart Item Checkboxes (Pre-checked 2 items so Cart & Checkout look rich immediately, user can add/remove all 8) -->
+    <input type="checkbox" id="cart-p1" class="d-none" checked>
+    <input type="checkbox" id="cart-p2" class="d-none">
+    <input type="checkbox" id="cart-p3" class="d-none" checked>
+    <input type="checkbox" id="cart-p4" class="d-none">
+    <input type="checkbox" id="cart-p5" class="d-none">
+    <input type="checkbox" id="cart-p6" class="d-none">
+    <input type="checkbox" id="cart-p7" class="d-none">
+    <input type="checkbox" id="cart-p8" class="d-none">
+
+    <!-- Checkout Payment Method Radio Inputs -->
+    <input type="radio" name="checkout-payment" id="pay-card" class="d-none" checked>
+    <input type="radio" name="checkout-payment" id="pay-wallet" class="d-none">
+    <input type="radio" name="checkout-payment" id="pay-cod" class="d-none">
+
+    <!-- MAIN APPLICATION WRAPPER (SIBLING TO STATE INPUTS FOR PURE CSS SELECTORS) -->
+    <div class="app-wrapper">
+
+        <!-- LOGGED-IN STATE BANNER (Triggered by Login Modal Submit Link #logged-in) -->
+        <div id="logged-in" class="logged-in-banner py-2 px-3 small">
+            <div class="container d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-person-check-fill me-2"></i>Welcome back, <strong>Alex Morgan</strong>! Member Express Shipping is active on your account.</span>
+                <a href="#" class="btn btn-sm btn-light rounded-pill px-3 py-0 fw-semibold">Sign Out</a>
+            </div>
+        </div>
+
+        <!-- =====================================================================
+             1. STICKY NAVBAR (PURE CSS RESPONSIVE TOGGLE + CART BADGE)
+        ====================================================================== -->
+        <nav class="navbar navbar-expand-lg navbar-glass sticky-top py-3">
+            <div class="container">
+                <!-- Brand -->
+                <a class="navbar-brand d-flex align-items-center fw-bold fs-4 text-dark" href="#home">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded-3 text-white me-2" style="width: 38px; height: 38px; background-color: var(--primary-color);">
+                        <i class="bi bi-bag-heart-fill fs-5"></i>
+                    </span>
+                    AURA<span style="color: var(--primary-color);">.</span>
+                </a>
+
+                <!-- Mobile Right Controls (Cart Drawer Link + CSS Hamburger Label) -->
+                <div class="d-flex align-items-center gap-2 d-lg-none">
+                    <a href="#cart-drawer" class="btn btn-light position-relative rounded-circle p-2 border" aria-label="Open Cart">
+                        <i class="bi bi-cart3 fs-5"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-badge-count"></span>
+                    </a>
+                    <label for="nav-toggle-check" class="navbar-toggler border shadow-none mb-0" style="cursor: pointer;" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </label>
+                </div>
+
+                <!-- Collapsible Navigation Links -->
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 fw-medium">
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="#home">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="#products">Products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="#reviews">Reviews</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3" href="#checkout-section">Checkout</a>
+                        </li>
+                    </ul>
+
+                    <!-- Search Bar -->
+                    <form action="#products" class="d-flex me-lg-3 my-2 my-lg-0 search-input-group">
+                        <div class="input-group">
+                            <input type="search" class="form-control" placeholder="Search catalog..." aria-label="Search catalog">
+                            <a href="#products" class="btn d-flex align-items-center" title="Search">
+                                <i class="bi bi-search"></i>
+                            </a>
+                        </div>
+                    </form>
+
+                    <!-- Auth & Desktop Cart Buttons -->
+                    <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                        <a href="#login-modal" class="btn btn-outline-dark rounded-pill px-3 py-1.5 fw-semibold small">
+                            Login
+                        </a>
+                        <a href="#signup-modal" class="btn btn-primary-custom rounded-pill px-3 py-1.5 small">
+                            Sign Up
+                        </a>
+                        <a href="#cart-drawer" class="btn btn-light position-relative rounded-pill px-3 py-2 border d-none d-lg-inline-flex align-items-center gap-2 fw-semibold">
+                            <i class="bi bi-cart3 fs-5 text-primary"></i>
+                            <span>Cart</span>
+                            <span class="badge rounded-pill text-white cart-badge-count" style="background-color: var(--primary-color);"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- =====================================================================
+             4. HERO SECTION
+        ====================================================================== -->
+        <section id="home" class="hero-section">
+            <div class="hero-blob"></div>
+            <div class="container position-relative" style="z-index: 1;">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <span class="badge rounded-pill px-3 py-2 mb-3 fw-semibold" style="background-color: #e0e7ff; color: var(--primary-color);">
+                            <i class="bi bi-stars me-1"></i> Pure CSS & Bootstrap 5 Edition
+                        </span>
+                        <h1 class="display-4 text-dark lh-sm mb-3" style="font-weight: 800;">
+                            Elevate Your Everyday <span style="color: var(--primary-color);">Tech & Style.</span>
+                        </h1>
+                        <p class="lead text-secondary mb-4">
+                            Discover minimalist audio gear, tailored wardrobe essentials, and architectural home lighting crafted for enduring comfort. Free express shipping on orders over $100.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3 mb-4">
+                            <a href="#products" class="btn btn-primary-custom btn-lg px-4 py-3">
+                                Shop Collection <i class="bi bi-arrow-right ms-2"></i>
+                            </a>
+                            <a href="#cart-drawer" class="btn btn-outline-dark btn-lg px-4 py-3 rounded-3 fw-semibold">
+                                <i class="bi bi-bag-check me-2 text-primary"></i>View Cart (<span class="cart-badge-count"></span>)
+                            </a>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-4 pt-2 text-muted small">
+                            <div><i class="bi bi-shield-check text-success fs-5 me-1 align-middle"></i> 2-Year Warranty</div>
+                            <div><i class="bi bi-truck text-primary fs-5 me-1 align-middle"></i> Free Express Delivery</div>
+                            <div><i class="bi bi-arrow-repeat text-warning fs-5 me-1 align-middle"></i> 30-Day Returns</div>
+                        </div>
+                    </div>
+
+                    <!-- Featured Showcase Card -->
+                    <div class="col-lg-6">
+                        <div class="hero-featured-card p-4">
+                            <div class="position-relative rounded-4 overflow-hidden mb-3 d-flex align-items-center justify-content-center" style="height: 270px; background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);">
+                                <span class="badge bg-danger position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill fw-bold">
+                                    <i class="bi bi-lightning-fill"></i> Featured Flagship -20%
+                                </span>
+                                <!-- Crisp Inline SVG Product Illustration (Guaranteed Zero Broken Links) -->
+                                <svg width="210" height="210" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Studio ANC Pro Headphones">
+                                    <circle cx="100" cy="100" r="85" fill="#4f46e5" fill-opacity="0.08"/>
+                                    <path d="M44 108V96C44 65.0721 69.0721 40 100 40C130.928 40 156 65.0721 156 96V108" stroke="#1e293b" stroke-width="12" stroke-linecap="round"/>
+                                    <path d="M62 54C73 45 86 40 100 40C114 40 127 45 138 54" stroke="#4f46e5" stroke-width="12" stroke-linecap="round"/>
+                                    <rect x="30" y="94" width="28" height="54" rx="14" fill="#1e293b"/>
+                                    <rect x="48" y="98" width="12" height="46" rx="6" fill="#4f46e5"/>
+                                    <rect x="142" y="94" width="28" height="54" rx="14" fill="#1e293b"/>
+                                    <rect x="140" y="98" width="12" height="46" rx="6" fill="#4f46e5"/>
+                                </svg>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <div>
+                                    <span class="text-uppercase small fw-bold text-primary">Electronics • Flagship</span>
+                                    <h4 class="fw-bold mb-1">AURA Studio ANC Pro Headphones</h4>
+                                    <div class="text-warning small">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-half"></i>
+                                        <span class="text-muted ms-1">(4.9 • 128 Reviews)</span>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <div class="text-muted text-decoration-line-through small">$249.00</div>
+                                    <div class="fs-3 fw-bold text-dark">$199.00</div>
+                                </div>
+                            </div>
+                            <hr class="my-3 text-muted">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="small text-success fw-semibold"><i class="bi bi-check-circle-fill me-1"></i> In Stock & Ready to Ship</span>
+                                <label for="cart-p1" class="btn btn-primary-custom px-4 add-cart-label mb-0">
+                                    <span class="state-default"><i class="bi bi-bag-plus me-1"></i> Add to Cart</span>
+                                    <span class="state-added"><i class="bi bi-check2-circle me-1"></i> Added to Cart</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. PRODUCT LISTING SECTION (PURE CSS CATEGORY TABS + 8 PRODUCT CARDS)
+        ====================================================================== -->
+        <section id="products" class="py-5 bg-white">
+            <div class="container py-3">
+                <div class="row align-items-end mb-4 g-3">
+                    <div class="col-lg-6">
+                        <span class="text-primary fw-bold text-uppercase small">Curated Catalog</span>
+                        <h2 class="fw-bold display-6 mb-1">Explore Our Collection</h2>
+                        <p class="text-muted mb-0">Filter by category below or add items directly to your shopping cart.</p>
+                    </div>
+                    <!-- Pure CSS Radio Category Filter Labels -->
+                    <div class="col-lg-6 d-flex flex-wrap justify-content-lg-end gap-2">
+                        <label for="cat-all" class="category-pill-label">All Products (8)</label>
+                        <label for="cat-electronics" class="category-pill-label">Electronics</label>
+                        <label for="cat-fashion" class="category-pill-label">Fashion</label>
+                        <label for="cat-home" class="category-pill-label">Home & Living</label>
+                    </div>
+                </div>
+
+                <!-- 8 Rich Product Cards in Responsive Bootstrap Grid -->
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+
+                    <!-- PRODUCT 1: Electronics -->
+                    <div class="col product-item" data-category="electronics">
+                        <div class="card product-card h-100">
+                            <div class="product-visual-stage" style="background: linear-gradient(135deg, #eef2ff, #e0e7ff);">
+                                <span class="badge bg-danger product-badge">20% OFF</span>
+                                <svg width="130" height="130" viewBox="0 0 200 200" fill="none">
+                                    <path d="M44 108V96C44 65 69 40 100 40C131 40 156 65 156 96V108" stroke="#1e293b" stroke-width="14" stroke-linecap="round"/>
+                                    <rect x="30" y="94" width="28" height="54" rx="14" fill="#4f46e5"/>
+                                    <rect x="142" y="94" width="28" height="54" rx="14" fill="#4f46e5"/>
+                                </svg>
+                            </div>
+                            <div class="card-body d-flex flex-column p-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="text-uppercase fw-bold text-primary" style="font-size: 0.72rem;">Electronics</span>
+                                    <span class="small text-warning fw-semibold"><i class="bi bi-star-fill"></i> 4.9 <span class="text-muted fw-normal">(128)</span></span>
+                                </div>
+                                <h5 class="card-title fw-bold fs-6 mb-2">Studio ANC Pro Headphones</h5>
+                                <p class="card-text text-muted small mb-3 flex-grow-1">Active noise cancellation, 40h battery life, and memory-foam acoustic earcups.</p>
+                                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                    <div>
+                                        <span class="fw-bold fs-5 text-dark">$199.00</span>
+                                        <span class="text-muted text-decoration-line-through small ms-1">$249</span>
+                                    </div>
+                                    <label for="cart-p1" class="btn btn-primary-custom btn-sm px-3 py-2 add-cart-label mb-0">
+                                        <span class="state-default"><i class="bi bi-cart-plus me-1"></i> Add</span>
+                                        <span class="state-added"><i class="bi bi-check2 me-1"></i> In Cart</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 2: Electronics -->
+                    <div class="col product-item" data-category="electronics">
+                        <div class="card product-card h-100">
+                            <div class="product-visual-stage" style="background: linear-gradient(135deg, #f0f9ff, #e0f2fe);">
+                                <span class="badge bg-primary product-badge">Bestseller</span>
+                                <svg width="130" height="130" viewBox="0 0 200 200" fill="none">
+                                    <rect x="76" y="24" width="48" height="152" rx="14" fill="#334155"/>
+                                    <rect x="58" y="54" width="84" height="92" rx="22" fill="#0f172a" stroke="#38bdf8" stroke-width="5"/>
+                                    <circle cx="100" cy="100" r="24" stroke="#38bdf8" stroke-width="4"/>
+                                    <path d="M100 86V100L110 108" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="card-body d-flex flex-column p-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="text-uppercase fw-bold text-primary" style="font-size: 0.72rem;">Electronics</span>
+                                    <span class="small text-warning fw-semibold"><i class="bi bi-star-fill"></i> 4.8 <span class="text-muted fw-normal">(94)</span></span>
+                                </div>
+                                <h5 class="card-title fw-bold fs-6 mb-2">Chronos AMOLED Smart Watch</h5>
+                                <p class="card-text text-muted small mb-3 flex-grow-1">Sapphire crystal display, 10-day battery endurance, and 50m water resistance.</p>
+                                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                    <div>
+                                        <span class="fw-bold fs-5 text-dark">$159.00</span>
+                                    </div>
+                                    <label for="cart-p2" class="btn btn-primary-custom btn-sm px-3 py-2 add-cart-label mb-0">
+                                        <span class="state-default"><i class="bi bi-cart-plus me-1"></i> Add</span>
+                                        <span class="state-added"><i class="bi bi-check2 me-1"></i> In Cart</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 3: Fashion -->
+                    <div class="col product-item" data-category="fashion">
+                        <div class="card product-card h-100">
+                            <div class="product-visual-stage" style="background: linear-gradient(135deg, #fdf2f8, #fce7f3);">
+                                <span class="badge bg-danger product-badge">Sale</span>
+                                <svg width="130" height="130" viewBox="0 0 200 200" fill="none">
+                                    <path d="M68 42L100 54L132 42L162 72L144 92L134 80V158H66V80L56 92L38 72L68 42Z" fill="#be185d"/>
+                                    <path d="M84 48L100 76L116 48" stroke="#fbcfe8" stroke-width="5" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="card-body d-flex flex-column p-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="text-uppercase fw-bold text-primary" style="font-size: 0.72rem;">Fashion</span>
+                                    <span class="small text-warning fw-semibold"><i class="bi bi-star-fill"></i> 4.7 <span class="text-muted fw-normal">(62)</span></span>
+                                </div>
+                                <h5 class="card-title fw-bold fs-6 mb-2">Nordic Merino Wool Overcoat</h5>
+                                <p class="card-text text-muted small mb-3 flex-grow-1">Structured silhouette crafted from ethically sourced Italian merino wool blend.</p>
+                                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                    <div>
+                                        <span class="fw-bold fs-5 text-dark">$185.00</span>
+                                        <span class="text-muted text-decoration-line-through small ms-1">$230</span>
+                                    </div>
+                                    <label for="cart-p3" class="btn btn-primary-custom btn-sm px-3 py-2 add-cart-label mb-0">
+                                        <span class="state-default"><i class="bi bi-cart-plus me-1"></i> Add</span>
+                                        <span class="state-added"><i class="bi bi-check2 me-1"></i> In Cart</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 4: Fashion -->
+                    <div class="col product-item" data-category="fashion">
+                        <div class="card product-card h-100">
+                            <div class="product-visual-stage" style="background: linear-gradient(135deg, #ecfdf5, #d1fae5);">
+                                <span class="badge bg-success product-badge">New Arrival</span>
+                                <svg width="130" height="130" viewBox="0 0 200 200" fill="none">
+                                    <path d="M32 128C32 114 48 106 72 104L98 76L122 96C144 102 168 112 168 128V142H32V128Z" fill="#059669"/>
+                                    <rect x="28" y="138" width="144" height="16" rx="8" fill="#ffffff" stroke="#065f46" stroke-width="3"/>
+                                    <path d="M84 94L104 108" stroke="#a7f3d0" stroke-width="5" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="card-body d-flex flex-column p-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="text-uppercase fw-bold text-primary" style="font-size: 0.72rem;">Fashion</span>
+                                    <span class="small text-warning fw-semibold"><i class="bi bi-star-fill"></i> 4.6 <span class="text-muted fw-normal">(81)</span></span>
+                                </div>
+                                <h5 class="card-title fw-bold fs-6 mb-2">AeroWalk Knit Sneakers</h5>
+                                <p class="card-text text-muted small mb-3 flex-grow-1">Featherlight recycled knit upper with cloud-cushion EVA midsoles for all-day wear.</p>
+                                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                    <div>
+                                        <span class="fw-bold fs-5 text-dark">$112.00</span>
+                                    </div>
+                                    <label for="cart-p4" class="btn btn-primary-custom btn-sm px-3 py-2 add-cart-label mb-0">
+                                        <span class="state-default"><i class="bi bi-cart-plus me-1"></i> Add</span>
+                                        <span class="state-added"><i class="bi bi-check2 me-1"></i> In Cart</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 5: Home & Living -->
+                    <div class="col product-item" data-category="home">
+                        <div class="card product-card h-100">
+                            <div class="product-visual-stage" style="background: linear-gradient(135deg, #fffbeb, #fef3c7);">
+                                <span class="badge bg-warning text-dark product-badge">Hot Deal</span>
+                                <svg width="130" height="130" viewBox="0 0 200 200" fill="none">
+                                    <ellipse cx="100" cy="162" rx="42" ry="10" fill="#1e293b"/>
+                                    <path d="M100 160L74 102L116 54" stroke="#475569" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M104 42L148 64L132 82L96 58Z" fill="#d97706"/>
+                                    <circle cx="132" cy="78" r="10" fill="#fde047"/>
+                                </svg>
+                            </div>
+                            <div class="card-body d-flex flex-column p-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="text-uppercase fw-bold text-primary" style="font-size: 0.72rem;">Home & Living</span>
+                                    <span class="small text-warning fw-semibold"><i class="bi bi-star-fill"></i> 4.9 <span class="text-muted fw-normal">(53)</span></span>
+                                </div>
+                                <h5 class="card-title fw-bold fs-6 mb-2">Lumina Architect Desk Lamp</h5>
+                                <p class="card-text text-muted small mb-3 flex-grow-1">Stepless warm-to-cool color dimming, zero-flicker LED array, and aluminum arm.</p>
+                                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                    <div>
+                                        <span class="fw-bold fs-5 text-dark">$78.00</span>
+                                        <span class="text-muted text-decoration-line-through small ms-1">$95</span>
+                                    </div>
+                                    <label for="cart-p5" class="btn btn-primary-custom btn-sm px-3 py-2 add-cart-label mb-0">
+                                        <span class="state-default"><i class="bi bi-cart-plus me-1"></i> Add</span>
+                                        <span class="state-added"><i class="bi bi-check2 me-1"></i> In Cart</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 6: Home & Living -->
+                    <div class="col product-item" data-category="home">
+                        <div class="card product-card h-100">
+                            <div class="product-visual-stage" style="background: linear-gradient(135deg, #f8fafc, #e2e8f0);">
+                                <svg width="130" height="130" viewBox="0 0 200 200" fill="none">
+                                    <path d="M62 52H138L124 88H76L62 52Z" fill="#475569"/>
+                                    <path d="M74 92H126L134 156H66L74 92Z" fill="#1e293b"/>
+                                    <path d="M130 104H146C152 104 156 108 156 114V132C156 138 152 142 146 142H132" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="card-body d-flex flex-column p-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="text-uppercase fw-bold text-primary" style="font-size: 0.72rem;">Home & Living</span>
+                                    <span class="small text-warning fw-semibold"><i class="bi bi-star-fill"></i> 4.8 <span class="text-muted fw-normal">(47)</span></span>
+                                </div>
+                                <h5 class="card-title fw-bold fs-6 mb-2">Artisan Ceramic Pour-Over Set</h5>
+                                <p class="card-text text-muted small mb-3 flex-grow-1">Hand-glazed matte stoneware dripper and thermal carafe for balanced extraction.</p>
+                                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                    <div>
+                                        <span class="fw-bold fs-5 text-dark">$54.00</span>
+                                    </div>
+                                    <label for="cart-p6" class="btn btn-primary-custom btn-sm px-3 py-2 add-cart-label mb-0">
+                                        <span class="state-default"><i class="bi bi-cart-plus me-1"></i> Add</span>
+                                        <span class="state-added"><i class="bi bi-check2 me-1"></i> In Cart</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 7: Fashion -->
+                    <div class="col product-item" data-category="fashion">
+                        <div class="card product-card h-100">
+                            <div class="product-visual-stage" style="background: linear-gradient(135deg, #fff7ed, #ffedd5);">
+                                <span class="badge bg-dark product-badge">Top Pick</span>
+                                <svg width="130" height="130" viewBox="0 0 200 200" fill="none">
+                                    <path d="M82 46V36C82 30 88 26 100 26C112 26 118 30 118 36V46" stroke="#7c2d12" stroke-width="8" stroke-linecap="round"/>
+                                    <rect x="56" y="46" width="88" height="114" rx="22" fill="#9a3412"/>
+                                    <rect x="70" y="96" width="60" height="48" rx="12" fill="#7c2d12"/>
+                                    <rect x="86" y="88" width="28" height="14" rx="4" fill="#fbbf24"/>
+                                </svg>
+                            </div>
+                            <div class="card-body d-flex flex-column p-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="text-uppercase fw-bold text-primary" style="font-size: 0.72rem;">Fashion</span>
+                                    <span class="small text-warning fw-semibold"><i class="bi bi-star-fill"></i> 4.9 <span class="text-muted fw-normal">(112)</span></span>
+                                </div>
+                                <h5 class="card-title fw-bold fs-6 mb-2">Nomad Leather Travel Backpack</h5>
+                                <p class="card-text text-muted small mb-3 flex-grow-1">Weather-resistant full-grain leather with padded 16" laptop compartment.</p>
+                                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                    <div>
+                                        <span class="fw-bold fs-5 text-dark">$145.00</span>
+                                        <span class="text-muted text-decoration-line-through small ms-1">$175</span>
+                                    </div>
+                                    <label for="cart-p7" class="btn btn-primary-custom btn-sm px-3 py-2 add-cart-label mb-0">
+                                        <span class="state-default"><i class="bi bi-cart-plus me-1"></i> Add</span>
+                                        <span class="state-added"><i class="bi bi-check2 me-1"></i> In Cart</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT 8: Electronics -->
+                    <div class="col product-item" data-category="electronics">
+                        <div class="card product-card h-100">
+                            <div class="product-visual-stage" style="background: linear-gradient(135deg, #f5f3ff, #ede9fe);">
+                                <svg width="130" height="130" viewBox="0 0 200 200" fill="none">
+                                    <rect x="64" y="32" width="72" height="136" rx="18" fill="#1e1b4b"/>
+                                    <circle cx="100" cy="70" r="16" fill="#4f46e5" stroke="#a5b4fc" stroke-width="4"/>
+                                    <circle cx="100" cy="126" r="26" fill="#312e81" stroke="#818cf8" stroke-width="5"/>
+                                    <circle cx="100" cy="126" r="10" fill="#6366f1"/>
+                                </svg>
+                            </div>
+                            <div class="card-body d-flex flex-column p-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="text-uppercase fw-bold text-primary" style="font-size: 0.72rem;">Electronics</span>
+                                    <span class="small text-warning fw-semibold"><i class="bi bi-star-fill"></i> 4.7 <span class="text-muted fw-normal">(69)</span></span>
+                                </div>
+                                <h5 class="card-title fw-bold fs-6 mb-2">Pulse 360° Wireless Speaker</h5>
+                                <p class="card-text text-muted small mb-3 flex-grow-1">Rich room-filling spatial sound, IP67 waterproof shell, and 18-hour playtime.</p>
+                                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                    <div>
+                                        <span class="fw-bold fs-5 text-dark">$129.00</span>
+                                    </div>
+                                    <label for="cart-p8" class="btn btn-primary-custom btn-sm px-3 py-2 add-cart-label mb-0">
+                                        <span class="state-default"><i class="bi bi-cart-plus me-1"></i> Add</span>
+                                        <span class="state-added"><i class="bi bi-check2 me-1"></i> In Cart</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             9. CUSTOMER REVIEWS SECTION (PROGRESS BREAKDOWN + RTL STAR PICKER)
+        ====================================================================== -->
+        <section id="reviews" class="py-5" style="background-color: var(--secondary-bg);">
+            <div class="container py-3">
+                <div class="text-center mb-5">
+                    <span class="badge rounded-pill px-3 py-2 mb-2 fw-semibold" style="background-color: #fef3c7; color: #b45309;">
+                        <i class="bi bi-star-fill me-1"></i> Verified Buyer Feedback
+                    </span>
+                    <h2 class="fw-bold display-6">Loved by Thousands of Customers</h2>
+                    <p class="text-muted">4.9 out of 5 average rating based on 707 verified purchases.</p>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Left Column: Rating Breakdown + Pure CSS Write a Review Form -->
+                    <div class="col-lg-4">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <div class="display-4 fw-bold text-dark">4.9</div>
+                                <div>
+                                    <div class="text-warning fs-5">
+                                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                                    </div>
+                                    <div class="text-muted small">707 Verified Reviews</div>
+                                </div>
+                            </div>
+                            <!-- Bootstrap Progress Bars -->
+                            <div class="vstack gap-2 small">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="fw-semibold" style="width: 36px;">5 <i class="bi bi-star-fill text-warning"></i></span>
+                                    <div class="progress flex-grow-1" style="height: 8px;">
+                                        <div class="progress-bar bg-warning" style="width: 88%;"></div>
+                                    </div>
+                                    <span class="text-muted" style="width: 36px;">88%</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="fw-semibold" style="width: 36px;">4 <i class="bi bi-star-fill text-warning"></i></span>
+                                    <div class="progress flex-grow-1" style="height: 8px;">
+                                        <div class="progress-bar bg-warning" style="width: 9%;"></div>
+                                    </div>
+                                    <span class="text-muted" style="width: 36px;">9%</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="fw-semibold" style="width: 36px;">3 <i class="bi bi-star-fill text-warning"></i></span>
+                                    <div class="progress flex-grow-1" style="height: 8px;">
+                                        <div class="progress-bar bg-warning" style="width: 2%;"></div>
+                                    </div>
+                                    <span class="text-muted" style="width: 36px;">2%</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="fw-semibold" style="width: 36px;">2 <i class="bi bi-star-fill text-warning"></i></span>
+                                    <div class="progress flex-grow-1" style="height: 8px;">
+                                        <div class="progress-bar bg-warning" style="width: 1%;"></div>
+                                    </div>
+                                    <span class="text-muted" style="width: 36px;">1%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pure CSS Review Form -->
+                        <div class="card border-0 shadow-sm rounded-4 p-4">
+                            <h4 class="fw-bold mb-1">Write a Review</h4>
+                            <p class="text-muted small mb-3">Select your star rating and share your thoughts.</p>
+
+                            <div id="review-submitted" class="alert alert-success small py-2 rounded-3 mb-3" style="display: none;">
+                                <i class="bi bi-check-circle-fill me-1"></i> Thank you! Your review has been submitted for moderation.
+                            </div>
+
+                            <form action="#review-submitted">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Product Purchased</label>
+                                    <select class="form-select rounded-3">
+                                        <option>Studio ANC Pro Headphones</option>
+                                        <option>Chronos AMOLED Smart Watch</option>
+                                        <option>Nordic Merino Wool Overcoat</option>
+                                        <option>AeroWalk Knit Sneakers</option>
+                                        <option>Lumina Architect Desk Lamp</option>
+                                        <option>Artisan Ceramic Pour-Over Set</option>
+                                        <option>Nomad Leather Travel Backpack</option>
+                                        <option>Pulse 360° Wireless Speaker</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold d-block">Select Rating</label>
+                                    <!-- Pure CSS direction:rtl Star Rating Radio Group -->
+                                    <div class="star-rating-rtl">
+                                        <input type="radio" name="rev-stars" id="star5" checked>
+                                        <label for="star5" title="5 stars"><i class="bi bi-star-fill"></i></label>
+                                        <input type="radio" name="rev-stars" id="star4">
+                                        <label for="star4" title="4 stars"><i class="bi bi-star-fill"></i></label>
+                                        <input type="radio" name="rev-stars" id="star3">
+                                        <label for="star3" title="3 stars"><i class="bi bi-star-fill"></i></label>
+                                        <input type="radio" name="rev-stars" id="star2">
+                                        <label for="star2" title="2 stars"><i class="bi bi-star-fill"></i></label>
+                                        <input type="radio" name="rev-stars" id="star1">
+                                        <label for="star1" title="1 star"><i class="bi bi-star-fill"></i></label>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Your Name</label>
+                                    <input type="text" class="form-control rounded-3" placeholder="e.g. Sarah Jenkins" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold">Your Feedback</label>
+                                    <textarea class="form-control rounded-3" rows="3" placeholder="How was the build quality, comfort, or delivery?" required></textarea>
+                                </div>
+
+                                <a href="#review-submitted" class="btn btn-primary-custom w-100 py-2">
+                                    <i class="bi bi-send me-1"></i> Submit Review
+                                </a>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Verified Buyer Review Cards -->
+                    <div class="col-lg-8">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="text-warning"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                                        <span class="text-muted small">Nov 12, 2026</span>
+                                    </div>
+                                    <h5 class="fw-bold fs-6 mb-2">"Unbelievable noise cancellation!"</h5>
+                                    <p class="text-secondary small flex-grow-1 mb-3">I wear the Studio ANC Pro Headphones daily on my train commute and flights. The battery easily lasts a full week and the ear cushions feel weightless.</p>
+                                    <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <div class="fw-bold small">Marcus Vance</div>
+                                            <div class="text-success" style="font-size: 0.75rem;"><i class="bi bi-patch-check-fill me-1"></i>Verified Buyer</div>
+                                        </div>
+                                        <span class="badge bg-light text-dark border">Studio ANC Pro</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="text-warning"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                                        <span class="text-muted small">Nov 08, 2026</span>
+                                    </div>
+                                    <h5 class="fw-bold fs-6 mb-2">"Tailored fit & warm merino wool"</h5>
+                                    <p class="text-secondary small flex-grow-1 mb-3">The Nordic Overcoat drapes cleanly over a blazer or heavy knit sweater without feeling bulky. Easily my favorite autumn wardrobe addition.</p>
+                                    <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <div class="fw-bold small">Elena Rostova</div>
+                                            <div class="text-success" style="font-size: 0.75rem;"><i class="bi bi-patch-check-fill me-1"></i>Verified Buyer</div>
+                                        </div>
+                                        <span class="badge bg-light text-dark border">Nordic Overcoat</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="text-warning"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                                        <span class="text-muted small">Nov 02, 2026</span>
+                                    </div>
+                                    <h5 class="fw-bold fs-6 mb-2">"Cleanest desk upgrade I've made"</h5>
+                                    <p class="text-secondary small flex-grow-1 mb-3">Switching from crisp daylight for coding to warm amber at night on the Lumina Desk Lamp has completely eliminated evening eye strain.</p>
+                                    <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <div class="fw-bold small">David Chen</div>
+                                            <div class="text-success" style="font-size: 0.75rem;"><i class="bi bi-patch-check-fill me-1"></i>Verified Buyer</div>
+                                        </div>
+                                        <span class="badge bg-light text-dark border">Lumina Desk Lamp</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="text-warning"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+                                        <span class="text-muted small">Oct 26, 2026</span>
+                                    </div>
+                                    <h5 class="fw-bold fs-6 mb-2">"Worth every single penny"</h5>
+                                    <p class="text-secondary small flex-grow-1 mb-3">The Nomad Backpack fits my 16-inch laptop, charger pouch, and water bottle effortlessly. The full-grain leather looks better every week.</p>
+                                    <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <div class="fw-bold small">Sophia Alverez</div>
+                                            <div class="text-success" style="font-size: 0.75rem;"><i class="bi bi-patch-check-fill me-1"></i>Verified Buyer</div>
+                                        </div>
+                                        <span class="badge bg-light text-dark border">Nomad Backpack</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             10. DEDICATED CHECKOUT SECTION (SHIPPING + PAYMENT TABS + ORDER SUMMARY)
+        ====================================================================== -->
+        <section id="checkout-section" class="py-5 bg-white border-top">
+            <div class="container py-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+                    <div>
+                        <span class="text-success fw-bold text-uppercase small"><i class="bi bi-shield-lock-fill me-1"></i>256-Bit Encrypted Checkout</span>
+                        <h2 class="fw-bold display-6 mb-0">Complete Your Order</h2>
+                    </div>
+                    <a href="#cart-drawer" class="btn btn-outline-primary rounded-pill px-3 fw-semibold small">
+                        <i class="bi bi-pencil-square me-1"></i> Edit Cart Items (<span class="cart-badge-count"></span>)
+                    </a>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Left Column: Shipping & Payment Method Radio Tabs -->
+                    <div class="col-lg-7">
+                        <div class="card border shadow-sm rounded-4 p-4">
+                            <h5 class="fw-bold mb-3"><span class="badge bg-primary rounded-circle me-2">1</span>Shipping & Billing Details</h5>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Full Name *</label>
+                                    <input type="text" class="form-control rounded-3" placeholder="Alex Morgan" value="Alex Morgan">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small fw-semibold">Email Address *</label>
+                                    <input type="email" class="form-control rounded-3" placeholder="alex@example.com" value="alex@example.com">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label small fw-semibold">Street Address *</label>
+                                    <input type="text" class="form-control rounded-3" placeholder="742 Evergreen Terrace, Suite 4B">
+                                </div>
+                                <div class="col-md-5">
+                                    <label class="form-label small fw-semibold">City *</label>
+                                    <input type="text" class="form-control rounded-3" placeholder="Islamabad">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-semibold">Country *</label>
+                                    <select class="form-select rounded-3">
+                                        <option selected>Pakistan</option>
+                                        <option>United States</option>
+                                        <option>United Kingdom</option>
+                                        <option>Canada</option>
+                                        <option>United Arab Emirates</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label small fw-semibold">Postal Code *</label>
+                                    <input type="text" class="form-control rounded-3" placeholder="44000">
+                                </div>
+                            </div>
+
+                            <h5 class="fw-bold mb-3"><span class="badge bg-primary rounded-circle me-2">2</span>Payment Method</h5>
+                            <!-- Pure CSS Payment Method Radio Labels -->
+                            <div class="row g-2 mb-3">
+                                <div class="col-4">
+                                    <label for="pay-card" class="payment-tab-label p-3 text-center d-block h-100">
+                                        <i class="bi bi-credit-card fs-4 d-block mb-1"></i>
+                                        <span class="small fw-semibold">Credit Card</span>
+                                    </label>
+                                </div>
+                                <div class="col-4">
+                                    <label for="pay-wallet" class="payment-tab-label p-3 text-center d-block h-100">
+                                        <i class="bi bi-wallet2 fs-4 d-block mb-1"></i>
+                                        <span class="small fw-semibold">Digital Wallet</span>
+                                    </label>
+                                </div>
+                                <div class="col-4">
+                                    <label for="pay-cod" class="payment-tab-label p-3 text-center d-block h-100">
+                                        <i class="bi bi-cash-stack fs-4 d-block mb-1"></i>
+                                        <span class="small fw-semibold">Cash on Delivery</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Payment Pane 1: Credit Card -->
+                            <div class="payment-pane payment-pane-card p-3 rounded-3 bg-light border">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label small fw-semibold">Cardholder Name</label>
+                                        <input type="text" class="form-control" placeholder="ALEX MORGAN">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label small fw-semibold">Card Number</label>
+                                        <input type="text" class="form-control" placeholder="4532 •••• •••• 8890">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label small fw-semibold">Expiry Date</label>
+                                        <input type="text" class="form-control" placeholder="09/29">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label small fw-semibold">CVV</label>
+                                        <input type="password" class="form-control" placeholder="•••">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Payment Pane 2: Digital Wallet -->
+                            <div class="payment-pane payment-pane-wallet p-3 rounded-3 bg-light border">
+                                <div class="d-flex align-items-center gap-3">
+                                    <i class="bi bi-phone-vibrate fs-2 text-primary"></i>
+                                    <div class="small">
+                                        <div class="fw-bold text-dark">Instant Express Wallet Authorization</div>
+                                        <div class="text-muted">Pay seamlessly via Apple Pay, Google Pay, or JazzCash / SadaPay upon clicking Place Order.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Payment Pane 3: Cash on Delivery -->
+                            <div class="payment-pane payment-pane-cod p-3 rounded-3 bg-light border">
+                                <div class="d-flex align-items-center gap-3">
+                                    <i class="bi bi-cash-coin fs-2 text-success"></i>
+                                    <div class="small">
+                                        <div class="fw-bold text-dark">Pay Cash Upon Doorstep Delivery</div>
+                                        <div class="text-muted">No advance payment required. Pay the courier in cash when your parcel arrives.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Live Order Summary -->
+                    <div class="col-lg-5">
+                        <div class="bg-light rounded-4 p-4 border h-100 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold mb-0">Order Summary</h5>
+                                <span class="badge bg-primary rounded-pill"><span class="cart-badge-count"></span> Item(s)</span>
+                            </div>
+
+                            <!-- Dynamic Selected Items List in Checkout -->
+                            <div class="vstack gap-2 mb-3">
+                                <div class="checkout-summary-item cart-item-p1 justify-content-between align-items-center bg-white p-2.5 rounded-3 border">
+                                    <span class="small fw-semibold"><i class="bi bi-headphones text-primary me-2"></i>Studio ANC Pro Headphones</span>
+                                    <span class="fw-bold small">$199.00</span>
+                                </div>
+                                <div class="checkout-summary-item cart-item-p2 justify-content-between align-items-center bg-white p-2.5 rounded-3 border">
+                                    <span class="small fw-semibold"><i class="bi bi-smartwatch text-primary me-2"></i>Chronos AMOLED Smart Watch</span>
+                                    <span class="fw-bold small">$159.00</span>
+                                </div>
+                                <div class="checkout-summary-item cart-item-p3 justify-content-between align-items-center bg-white p-2.5 rounded-3 border">
+                                    <span class="small fw-semibold"><i class="bi bi-bag text-primary me-2"></i>Nordic Merino Wool Overcoat</span>
+                                    <span class="fw-bold small">$185.00</span>
+                                </div>
+                                <div class="checkout-summary-item cart-item-p4 justify-content-between align-items-center bg-white p-2.5 rounded-3 border">
+                                    <span class="small fw-semibold"><i class="bi bi-lightning text-primary me-2"></i>AeroWalk Knit Sneakers</span>
+                                    <span class="fw-bold small">$112.00</span>
+                                </div>
+                                <div class="checkout-summary-item cart-item-p5 justify-content-between align-items-center bg-white p-2.5 rounded-3 border">
+                                    <span class="small fw-semibold"><i class="bi bi-lamp text-primary me-2"></i>Lumina Architect Desk Lamp</span>
+                                    <span class="fw-bold small">$78.00</span>
+                                </div>
+                                <div class="checkout-summary-item cart-item-p6 justify-content-between align-items-center bg-white p-2.5 rounded-3 border">
+                                    <span class="small fw-semibold"><i class="bi bi-cup-hot text-primary me-2"></i>Artisan Ceramic Pour-Over Set</span>
+                                    <span class="fw-bold small">$54.00</span>
+                                </div>
+                                <div class="checkout-summary-item cart-item-p7 justify-content-between align-items-center bg-white p-2.5 rounded-3 border">
+                                    <span class="small fw-semibold"><i class="bi bi-backpack text-primary me-2"></i>Nomad Leather Backpack</span>
+                                    <span class="fw-bold small">$145.00</span>
+                                </div>
+                                <div class="checkout-summary-item cart-item-p8 justify-content-between align-items-center bg-white p-2.5 rounded-3 border">
+                                    <span class="small fw-semibold"><i class="bi bi-speaker text-primary me-2"></i>Pulse 360° Wireless Speaker</span>
+                                    <span class="fw-bold small">$129.00</span>
+                                </div>
+
+                                <!-- Fallback message if all items unchecked -->
+                                <div class="cart-empty-state text-center py-3 bg-white rounded-3 border">
+                                    <span class="small text-muted">Your cart is empty. <a href="#products" class="fw-semibold">Select items above</a> to checkout.</span>
+                                </div>
+                            </div>
+
+                            <!-- Promo Code Input -->
+                            <div class="input-group input-group-sm mb-3">
+                                <input type="text" class="form-control" placeholder="Promo code (e.g. AURA10)">
+                                <a href="#checkout-section" class="btn btn-outline-dark fw-semibold px-3">Apply</a>
+                            </div>
+
+                            <div class="mt-auto border-top pt-3 vstack gap-2 small">
+                                <div class="d-flex justify-content-between text-muted">
+                                    <span>Express Shipping</span>
+                                    <span class="fw-semibold text-success">FREE</span>
+                                </div>
+                                <div class="d-flex justify-content-between text-muted">
+                                    <span>Estimated Tax</span>
+                                    <span class="fw-semibold text-dark">Included</span>
+                                </div>
+                                <hr class="my-1">
+                                <div class="d-flex justify-content-between fs-5 fw-bold text-dark">
+                                    <span>Selected Items</span>
+                                    <span><span class="cart-badge-count"></span> Item(s)</span>
+                                </div>
+
+                                <a href="#order-confirmed" class="btn btn-primary-custom btn-lg w-100 mt-3 py-3">
+                                    <i class="bi bi-lock-fill me-2"></i>Place Order Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-4 bg-light border-top">
+            <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center text-muted small gap-2">
+                <div class="fw-semibold text-dark">
+                    <i class="bi bi-bag-heart-fill text-primary me-1"></i> AURA Storefront &copy; 2026 • Built with Bootstrap 5 & Pure CSS (Zero JavaScript)
+                </div>
+                <div class="d-flex gap-3">
+                    <a href="#home" class="text-decoration-none text-muted">Home</a>
+                    <a href="#products" class="text-decoration-none text-muted">Shop</a>
+                    <a href="#reviews" class="text-decoration-none text-muted">Reviews</a>
+                    <a href="#cart-drawer" class="text-decoration-none text-primary fw-semibold">Open Cart</a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- =====================================================================
+             6. PURE CSS FLOATING CART TOAST NOTIFICATION
+        ====================================================================== -->
+        <div class="css-cart-toast">
+            <i class="bi bi-bag-check-fill text-success fs-4"></i>
+            <div class="small">
+                <div class="fw-bold"><span class="cart-badge-count"></span> item(s) in your cart</div>
+                <div class="text-white-50" style="font-size: 0.75rem;">Ready for express checkout</div>
+            </div>
+            <a href="#cart-drawer" class="btn btn-sm btn-primary-custom rounded-pill px-3 ms-2">
+                View Cart
+            </a>
+        </div>
+
+        <!-- =====================================================================
+             7 & 8. PURE CSS OFFCANVAS CART DRAWER (:TARGET #CART-DRAWER) & EDIT CART
+        ====================================================================== -->
+        <div id="cart-drawer" class="css-offcanvas-overlay">
+            <a href="#products" class="css-modal-backdrop-close" aria-label="Close cart drawer"></a>
+            <div class="css-offcanvas-panel">
+                <div class="d-flex justify-content-between align-items-center border-bottom py-3 px-4">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-bag-check-fill text-primary fs-4"></i>
+                        <h5 class="fw-bold mb-0">Shopping Cart</h5>
+                        <span class="badge rounded-pill text-white cart-badge-count" style="background-color: var(--primary-color);"></span>
+                    </div>
+                    <a href="#products" class="btn-close" aria-label="Close"></a>
+                </div>
+
+                <div class="p-4 flex-grow-1 overflow-auto d-flex flex-column">
+                    <!-- Empty Cart Message (Shown when 0 items checked) -->
+                    <div class="cart-empty-state text-center my-auto py-5">
+                        <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                            <i class="bi bi-bag-x fs-1 text-muted"></i>
+                        </div>
+                        <h5 class="fw-bold">Your cart is empty</h5>
+                        <p class="text-muted small mb-4">Click "Add" on any product card to add it to your cart.</p>
+                        <a href="#products" class="btn btn-primary-custom px-4">Browse Products</a>
+                    </div>
+
+                    <!-- Cart Items List (With Pure CSS Quantity Selectors & Remove Toggles) -->
+                    <div class="vstack gap-3">
+
+                        <!-- CART ITEM 1 -->
+                        <div class="cart-drawer-item cart-item-p1 p-3 rounded-4 bg-light border align-items-center justify-content-between gap-2">
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <h6 class="fw-bold small mb-0">Studio ANC Pro Headphones</h6>
+                                    <label for="cart-p1" class="text-danger small fw-semibold" style="cursor: pointer;" title="Remove item">
+                                        <i class="bi bi-trash3"></i> Remove
+                                    </label>
+                                </div>
+                                <div class="text-muted small mb-2">Unit Price: $199.00</div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <!-- Pure CSS Radio Quantity Selector -->
+                                    <div class="qty-radio-group d-inline-flex">
+                                        <input type="radio" name="qty-p1" id="p1-q1" class="d-none" checked>
+                                        <label for="p1-q1">1x</label>
+                                        <input type="radio" name="qty-p1" id="p1-q2" class="d-none qty-opt-2">
+                                        <label for="p1-q2">2x</label>
+                                        <input type="radio" name="qty-p1" id="p1-q3" class="d-none qty-opt-3">
+                                        <label for="p1-q3">3x</label>
+                                        <span class="line-price-box ms-3 fw-bold text-dark align-self-center">
+                                            <span class="line-price-1">$199.00</span>
+                                            <span class="line-price-2">$398.00</span>
+                                            <span class="line-price-3">$597.00</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CART ITEM 2 -->
+                        <div class="cart-drawer-item cart-item-p2 p-3 rounded-4 bg-light border align-items-center justify-content-between gap-2">
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <h6 class="fw-bold small mb-0">Chronos AMOLED Smart Watch</h6>
+                                    <label for="cart-p2" class="text-danger small fw-semibold" style="cursor: pointer;">
+                                        <i class="bi bi-trash3"></i> Remove
+                                    </label>
+                                </div>
+                                <div class="text-muted small mb-2">Unit Price: $159.00</div>
+                                <div class="qty-radio-group d-inline-flex">
+                                    <input type="radio" name="qty-p2" id="p2-q1" class="d-none" checked>
+                                    <label for="p2-q1">1x</label>
+                                    <input type="radio" name="qty-p2" id="p2-q2" class="d-none qty-opt-2">
+                                    <label for="p2-q2">2x</label>
+                                    <input type="radio" name="qty-p2" id="p2-q3" class="d-none qty-opt-3">
+                                    <label for="p2-q3">3x</label>
+                                    <span class="line-price-box ms-3 fw-bold text-dark align-self-center">
+                                        <span class="line-price-1">$159.00</span>
+                                        <span class="line-price-2">$318.00</span>
+                                        <span class="line-price-3">$477.00</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CART ITEM 3 -->
+                        <div class="cart-drawer-item cart-item-p3 p-3 rounded-4 bg-light border align-items-center justify-content-between gap-2">
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <h6 class="fw-bold small mb-0">Nordic Merino Wool Overcoat</h6>
+                                    <label for="cart-p3" class="text-danger small fw-semibold" style="cursor: pointer;">
+                                        <i class="bi bi-trash3"></i> Remove
+                                    </label>
+                                </div>
+                                <div class="text-muted small mb-2">Unit Price: $185.00</div>
+                                <div class="qty-radio-group d-inline-flex">
+                                    <input type="radio" name="qty-p3" id="p3-q1" class="d-none" checked>
+                                    <label for="p3-q1">1x</label>
+                                    <input type="radio" name="qty-p3" id="p3-q2" class="d-none qty-opt-2">
+                                    <label for="p3-q2">2x</label>
+                                    <input type="radio" name="qty-p3" id="p3-q3" class="d-none qty-opt-3">
+                                    <label for="p3-q3">3x</label>
+                                    <span class="line-price-box ms-3 fw-bold text-dark align-self-center">
+                                        <span class="line-price-1">$185.00</span>
+                                        <span class="line-price-2">$370.00</span>
+                                        <span class="line-price-3">$555.00</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CART ITEM 4 -->
+                        <div class="cart-drawer-item cart-item-p4 p-3 rounded-4 bg-light border align-items-center justify-content-between gap-2">
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <h6 class="fw-bold small mb-0">AeroWalk Knit Sneakers</h6>
+                                    <label for="cart-p4" class="text-danger small fw-semibold" style="cursor: pointer;">
+                                        <i class="bi bi-trash3"></i> Remove
+                                    </label>
+                                </div>
+                                <div class="text-muted small mb-2">Unit Price: $112.00</div>
+                                <div class="qty-radio-group d-inline-flex">
+                                    <input type="radio" name="qty-p4" id="p4-q1" class="d-none" checked>
+                                    <label for="p4-q1">1x</label>
+                                    <input type="radio" name="qty-p4" id="p4-q2" class="d-none qty-opt-2">
+                                    <label for="p4-q2">2x</label>
+                                    <input type="radio" name="qty-p4" id="p4-q3" class="d-none qty-opt-3">
+                                    <label for="p4-q3">3x</label>
+                                    <span class="line-price-box ms-3 fw-bold text-dark align-self-center">
+                                        <span class="line-price-1">$112.00</span>
+                                        <span class="line-price-2">$224.00</span>
+                                        <span class="line-price-3">$336.00</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CART ITEM 5 -->
+                        <div class="cart-drawer-item cart-item-p5 p-3 rounded-4 bg-light border align-items-center justify-content-between gap-2">
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <h6 class="fw-bold small mb-0">Lumina Architect Desk Lamp</h6>
+                                    <label for="cart-p5" class="text-danger small fw-semibold" style="cursor: pointer;">
+                                        <i class="bi bi-trash3"></i> Remove
+                                    </label>
+                                </div>
+                                <div class="text-muted small mb-2">Unit Price: $78.00</div>
+                                <div class="qty-radio-group d-inline-flex">
+                                    <input type="radio" name="qty-p5" id="p5-q1" class="d-none" checked>
+                                    <label for="p5-q1">1x</label>
+                                    <input type="radio" name="qty-p5" id="p5-q2" class="d-none qty-opt-2">
+                                    <label for="p5-q2">2x</label>
+                                    <input type="radio" name="qty-p5" id="p5-q3" class="d-none qty-opt-3">
+                                    <label for="p5-q3">3x</label>
+                                    <span class="line-price-box ms-3 fw-bold text-dark align-self-center">
+                                        <span class="line-price-1">$78.00</span>
+                                        <span class="line-price-2">$156.00</span>
+                                        <span class="line-price-3">$234.00</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CART ITEM 6 -->
+                        <div class="cart-drawer-item cart-item-p6 p-3 rounded-4 bg-light border align-items-center justify-content-between gap-2">
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <h6 class="fw-bold small mb-0">Artisan Ceramic Pour-Over Set</h6>
+                                    <label for="cart-p6" class="text-danger small fw-semibold" style="cursor: pointer;">
+                                        <i class="bi bi-trash3"></i> Remove
+                                    </label>
+                                </div>
+                                <div class="text-muted small mb-2">Unit Price: $54.00</div>
+                                <div class="qty-radio-group d-inline-flex">
+                                    <input type="radio" name="qty-p6" id="p6-q1" class="d-none" checked>
+                                    <label for="p6-q1">1x</label>
+                                    <input type="radio" name="qty-p6" id="p6-q2" class="d-none qty-opt-2">
+                                    <label for="p6-q2">2x</label>
+                                    <input type="radio" name="qty-p6" id="p6-q3" class="d-none qty-opt-3">
+                                    <label for="p6-q3">3x</label>
+                                    <span class="line-price-box ms-3 fw-bold text-dark align-self-center">
+                                        <span class="line-price-1">$54.00</span>
+                                        <span class="line-price-2">$108.00</span>
+                                        <span class="line-price-3">$162.00</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CART ITEM 7 -->
+                        <div class="cart-drawer-item cart-item-p7 p-3 rounded-4 bg-light border align-items-center justify-content-between gap-2">
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <h6 class="fw-bold small mb-0">Nomad Leather Travel Backpack</h6>
+                                    <label for="cart-p7" class="text-danger small fw-semibold" style="cursor: pointer;">
+                                        <i class="bi bi-trash3"></i> Remove
+                                    </label>
+                                </div>
+                                <div class="text-muted small mb-2">Unit Price: $145.00</div>
+                                <div class="qty-radio-group d-inline-flex">
+                                    <input type="radio" name="qty-p7" id="p7-q1" class="d-none" checked>
+                                    <label for="p7-q1">1x</label>
+                                    <input type="radio" name="qty-p7" id="p7-q2" class="d-none qty-opt-2">
+                                    <label for="p7-q2">2x</label>
+                                    <input type="radio" name="qty-p7" id="p7-q3" class="d-none qty-opt-3">
+                                    <label for="p7-q3">3x</label>
+                                    <span class="line-price-box ms-3 fw-bold text-dark align-self-center">
+                                        <span class="line-price-1">$145.00</span>
+                                        <span class="line-price-2">$290.00</span>
+                                        <span class="line-price-3">$435.00</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CART ITEM 8 -->
+                        <div class="cart-drawer-item cart-item-p8 p-3 rounded-4 bg-light border align-items-center justify-content-between gap-2">
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                    <h6 class="fw-bold small mb-0">Pulse 360° Wireless Speaker</h6>
+                                    <label for="cart-p8" class="text-danger small fw-semibold" style="cursor: pointer;">
+                                        <i class="bi bi-trash3"></i> Remove
+                                    </label>
+                                </div>
+                                <div class="text-muted small mb-2">Unit Price: $129.00</div>
+                                <div class="qty-radio-group d-inline-flex">
+                                    <input type="radio" name="qty-p8" id="p8-q1" class="d-none" checked>
+                                    <label for="p8-q1">1x</label>
+                                    <input type="radio" name="qty-p8" id="p8-q2" class="d-none qty-opt-2">
+                                    <label for="p8-q2">2x</label>
+                                    <input type="radio" name="qty-p8" id="p8-q3" class="d-none qty-opt-3">
+                                    <label for="p8-q3">3x</label>
+                                    <span class="line-price-box ms-3 fw-bold text-dark align-self-center">
+                                        <span class="line-price-1">$129.00</span>
+                                        <span class="line-price-2">$258.00</span>
+                                        <span class="line-price-3">$387.00</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Cart Drawer Footer -->
+                <div class="cart-footer-active border-top p-4 bg-white">
+                    <div class="d-flex justify-content-between small text-muted mb-1">
+                        <span>Shipping</span>
+                        <span class="text-success fw-semibold">FREE Express</span>
+                    </div>
+                    <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+                        <span>Active Items</span>
+                        <span><span class="cart-badge-count"></span> Item(s)</span>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <a href="#checkout-section" class="btn btn-primary-custom py-2.5">
+                            Proceed to Checkout <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                        <a href="#products" class="btn btn-outline-secondary btn-sm">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =====================================================================
+             2. PURE CSS SIGNUP MODAL (:TARGET #SIGNUP-MODAL)
+        ====================================================================== -->
+        <div id="signup-modal" class="css-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="signupModalTitle">
+            <a href="#" class="css-modal-backdrop-close" aria-label="Close modal"></a>
+            <div class="modal-dialog">
+                <div class="modal-content border-0 shadow-lg rounded-4 bg-white p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h4 class="fw-bold mb-1" id="signupModalTitle">Create Your AURA Account</h4>
+                            <p class="text-muted small mb-0">Unlock free express shipping and member rewards.</p>
+                        </div>
+                        <a href="#" class="btn-close" aria-label="Close"></a>
+                    </div>
+
+                    <form action="#logged-in">
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Full Name</label>
+                            <input type="text" class="form-control rounded-3" placeholder="Alex Morgan" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Email Address</label>
+                            <input type="email" class="form-control rounded-3" placeholder="alex@example.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Password</label>
+                            <input type="password" class="form-control rounded-3" placeholder="Create password (min 6 chars)" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Confirm Password</label>
+                            <input type="password" class="form-control rounded-3" placeholder="Repeat password" required>
+                        </div>
+                        <a href="#logged-in" class="btn btn-primary-custom w-100 py-2.5 mb-3">
+                            Create Account <i class="bi bi-person-plus ms-1"></i>
+                        </a>
+                        <div class="text-center small text-muted">
+                            Already have an account? <a href="#login-modal" class="fw-semibold text-primary text-decoration-none">Sign In here</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- =====================================================================
+             3. PURE CSS LOGIN MODAL (:TARGET #LOGIN-MODAL)
+        ====================================================================== -->
+        <div id="login-modal" class="css-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+            <a href="#" class="css-modal-backdrop-close" aria-label="Close modal"></a>
+            <div class="modal-dialog">
+                <div class="modal-content border-0 shadow-lg rounded-4 bg-white p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h4 class="fw-bold mb-1" id="loginModalTitle">Welcome Back</h4>
+                            <p class="text-muted small mb-0">Sign in to access your saved cart and orders.</p>
+                        </div>
+                        <a href="#" class="btn-close" aria-label="Close"></a>
+                    </div>
+
+                    <form action="#logged-in">
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                                <input type="email" class="form-control" placeholder="alex@example.com" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3 small">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberMeCheck" checked>
+                                <label class="form-check-label text-muted" for="rememberMeCheck">Remember me</label>
+                            </div>
+                            <a href="#signup-modal" class="text-decoration-none text-muted">Forgot password?</a>
+                        </div>
+                        <a href="#logged-in" class="btn btn-primary-custom w-100 py-2.5 mb-3">
+                            Sign In <i class="bi bi-box-arrow-in-right ms-1"></i>
+                        </a>
+                        <div class="text-center small text-muted">
+                            New to AURA? <a href="#signup-modal" class="fw-semibold text-primary text-decoration-none">Create an Account</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- =====================================================================
+             10B. PURE CSS ORDER CONFIRMATION MODAL (:TARGET #ORDER-CONFIRMED)
+        ====================================================================== -->
+        <div id="order-confirmed" class="css-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="orderConfTitle">
+            <a href="#home" class="css-modal-backdrop-close" aria-label="Close confirmation"></a>
+            <div class="modal-dialog">
+                <div class="modal-content border-0 shadow-lg rounded-4 bg-white p-4 text-center">
+                    <div class="rounded-circle bg-success bg-opacity-10 text-success d-inline-flex align-items-center justify-content-center mx-auto mb-3" style="width: 76px; height: 76px;">
+                        <i class="bi bi-check-lg display-4"></i>
+                    </div>
+                    <h3 class="fw-bold mb-2" id="orderConfTitle">Order Confirmed!</h3>
+                    <p class="text-muted small mb-4">Thank you for shopping with AURA. Your parcel is being prepared for same-day express dispatch.</p>
+
+                    <div class="bg-light rounded-4 p-3 border text-start small vstack gap-2 mb-4">
+                        <div class="d-flex justify-content-between border-bottom pb-2">
+                            <span class="text-muted">Order Reference:</span>
+                            <span class="fw-bold text-primary">#AUR-849201</span>
+                        </div>
+                        <div class="d-flex justify-content-between border-bottom pb-2">
+                            <span class="text-muted">Items Ordered:</span>
+                            <span class="fw-semibold"><span class="cart-badge-count"></span> Item(s)</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted">Estimated Delivery:</span>
+                            <span class="fw-semibold text-success">2–3 Business Days</span>
+                        </div>
+                    </div>
+
+                    <a href="#home" class="btn btn-primary-custom w-100 py-2.5">
+                        Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- End .app-wrapper -->
+
+</body>
+</html>
