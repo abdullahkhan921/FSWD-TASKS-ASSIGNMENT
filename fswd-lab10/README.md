@@ -1,6 +1,6 @@
 # Lab 10: Cloud PostgreSQL with TypeORM (Kaarigar Store API)
 
-**Shahzeb Hussain** · Roll No. 241891 · Full Stack Web Development
+**Muhammad abdullah khan· Roll No. 241921 · Full Stack Web Development
 
 This is my Lab 9 NestJS API, with the same request flow: middleware, guard, interceptor, pipes + DTOs and the exception filter.
 The in-memory data is replaced by a **PostgreSQL** database, accessed through **TypeORM**.
